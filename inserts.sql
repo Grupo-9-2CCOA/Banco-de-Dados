@@ -1,3 +1,6 @@
+-- Garante a leitura do arquivo em UTF-8 (sem isso, o docker-entrypoint grava acentos quebrados: "MaracujÃ¡").
+SET NAMES utf8mb4;
+
 USE doces_com_amor;
 
 -- =========================================================
