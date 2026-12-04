@@ -42,22 +42,35 @@ VALUES
 -- STATUS DE ENTREGA
 -- =========================================================
 
-INSERT INTO entrega (estado)
+-- IDs fixos: o backend e o frontend dependem deles.
+INSERT INTO entrega (id, estado)
 VALUES
-('Pendente'),
-('Em trânsito'),
-('Entregue'),
-('Cancelado');
+(1, 'Aguardando'),
+(2, 'Em entrega'),
+(3, 'Entregue'),
+(4, 'Cancelado'),
+(5, 'Retirado');
 
 -- =========================================================
 -- STATUS DE PAGAMENTO
 -- =========================================================
 
-INSERT INTO pagamento (estado)
+INSERT INTO pagamento (id, estado)
 VALUES
-('Pendente'),
-('Pago'),
-('Cancelado');
+(1, 'A pagar'),
+(2, 'Pago'),
+(3, 'Cancelado'),
+(4, 'Adiantado');
+
+-- =========================================================
+-- STATUS DE PRODUÇÃO
+-- =========================================================
+
+INSERT INTO producao (id, estado)
+VALUES
+(1, 'A fazer'),
+(2, 'Fazendo'),
+(3, 'Feito');
 
 -- =========================================================
 -- PEDIDOS
@@ -130,3 +143,8 @@ DATE_SUB(NOW(), INTERVAL 9 DAY),
 DATE_SUB(NOW(), INTERVAL 9 DAY),
 DATE_SUB(NOW(), INTERVAL 9 DAY)
 );
+
+-- Status de produção dos pedidos de exemplo: entregues ficam "Feito", o resto "A fazer".
+UPDATE pedido
+SET status_producao = CASE WHEN status_entrega IN (3, 5) THEN 3 ELSE 1 END
+WHERE status_producao IS NULL;
