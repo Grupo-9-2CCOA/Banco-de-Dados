@@ -1,4 +1,7 @@
-CREATE DATABASE doces_com_amor;
+-- Garante a leitura do arquivo em UTF-8 (sem isso, o docker-entrypoint grava acentos quebrados: "MaracujÃ¡").
+SET NAMES utf8mb4;
+
+CREATE DATABASE IF NOT EXISTS doces_com_amor CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 
 USE doces_com_amor;
 
