@@ -1,18 +1,9 @@
--- Garante a leitura do arquivo em UTF-8 (sem isso, o docker-entrypoint grava acentos quebrados: "MaracujÃ¡").
 SET NAMES utf8mb4;
 
 USE doces_com_amor;
 
--- =========================================================
--- ADMIN (senha padrão: admin)
--- =========================================================
-
 INSERT INTO admin(usuario, senha)
 VALUES ('admin', '$2a$10$vK/rA0mYsNE5knULSc1aSeaSKAGV5Fh/IzcMdlLEwq3v6actLnI/m');
-
--- =========================================================
--- CLIENTES
--- =========================================================
 
 INSERT INTO cliente (nome, cpf, telefone)
 VALUES
@@ -21,10 +12,6 @@ VALUES
 ('Carla Souza', '33333333333', '11999990003'),
 ('Diego Lima', '44444444444', '11999990004'),
 ('Eva Martins', '55555555555', '11999990005');
-
--- =========================================================
--- ENDEREÇOS
--- =========================================================
 
 INSERT INTO endereco (
 logradouro,
@@ -41,11 +28,6 @@ VALUES
 ('Rua Consolação', '50', '01301000', NULL, TRUE, 4),
 ('Rua Bela Cintra', '90', '01415000', 'Apto 5', TRUE, 5);
 
--- =========================================================
--- STATUS DE ENTREGA
--- =========================================================
-
--- IDs fixos: o backend e o frontend dependem deles.
 INSERT INTO entrega (id, estado)
 VALUES
 (1, 'Aguardando'),
@@ -54,10 +36,6 @@ VALUES
 (4, 'Cancelado'),
 (5, 'Retirado');
 
--- =========================================================
--- STATUS DE PAGAMENTO
--- =========================================================
-
 INSERT INTO pagamento (id, estado)
 VALUES
 (1, 'A pagar'),
@@ -65,19 +43,11 @@ VALUES
 (3, 'Cancelado'),
 (4, 'Adiantado');
 
--- =========================================================
--- STATUS DE PRODUÇÃO
--- =========================================================
-
 INSERT INTO producao (id, estado)
 VALUES
 (1, 'A fazer'),
 (2, 'Fazendo'),
 (3, 'Feito');
-
--- =========================================================
--- PEDIDOS
--- =========================================================
 
 INSERT INTO pedido (
 id_cliente,
@@ -147,7 +117,6 @@ DATE_SUB(NOW(), INTERVAL 9 DAY),
 DATE_SUB(NOW(), INTERVAL 9 DAY)
 );
 
--- Status de produção dos pedidos de exemplo: entregues ficam "Feito", o resto "A fazer".
 UPDATE pedido
 SET status_producao = CASE WHEN status_entrega IN (3, 5) THEN 3 ELSE 1 END
 WHERE status_producao IS NULL;
