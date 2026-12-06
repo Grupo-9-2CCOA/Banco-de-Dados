@@ -1,4 +1,6 @@
-CREATE DATABASE doces_com_amor;
+SET NAMES utf8mb4;
+
+CREATE DATABASE IF NOT EXISTS doces_com_amor CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 
 USE doces_com_amor;
 
@@ -37,6 +39,11 @@ CREATE TABLE pagamento(
     estado VARCHAR(20) NOT NULL
 );
 
+CREATE TABLE producao(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    estado VARCHAR(20) NOT NULL
+);
+
 CREATE TABLE pedido (
     id INT AUTO_INCREMENT,
     id_cliente INT NOT NULL,
@@ -46,6 +53,7 @@ CREATE TABLE pedido (
     valor_total DECIMAL(10,2) NOT NULL,
 	status_entrega INT NOT NULL,
     status_pagamento INT NOT NULL,
+    status_producao INT DEFAULT NULL,
 	is_ativo BOOLEAN NOT NULL DEFAULT TRUE,
 	is_reagendado BOOLEAN NOT NULL DEFAULT FALSE,
     data_pedido DATETIME NOT NULL,
@@ -56,7 +64,8 @@ CREATE TABLE pedido (
     FOREIGN KEY (id_cliente) REFERENCES cliente(id),
     FOREIGN KEY (id_endereco) REFERENCES endereco(id),
 	FOREIGN KEY (status_entrega) REFERENCES entrega(id),
-    FOREIGN KEY (status_pagamento) REFERENCES pagamento(id)
+    FOREIGN KEY (status_pagamento) REFERENCES pagamento(id),
+    FOREIGN KEY (status_producao) REFERENCES producao(id)
 );
 
 CREATE TABLE historico_pedido (
@@ -65,10 +74,12 @@ CREATE TABLE historico_pedido (
     id_cliente INT NOT NULL,
 	status_entrega INT NOT NULL,
     status_pagamento INT NOT NULL,
+    status_producao INT DEFAULT NULL,
     data_criacao DATETIME NOT NULL,
 	PRIMARY KEY (id, id_pedido, id_cliente),
     FOREIGN KEY (id_pedido) REFERENCES pedido(id),
 	FOREIGN KEY (id_cliente) REFERENCES cliente(id),
 	FOREIGN KEY (status_entrega) REFERENCES entrega(id),
-    FOREIGN KEY (status_pagamento) REFERENCES pagamento(id)
+    FOREIGN KEY (status_pagamento) REFERENCES pagamento(id),
+    FOREIGN KEY (status_producao) REFERENCES producao(id)
 );
