@@ -1,10 +1,5 @@
 USE doces_com_amor;
 
--- Arquivo standalone: pode ser executado fora da infraestrutura
--- 100 pedidos: 90 com frutas do CSV CEAGESP ampliado, 10 sem frutas
--- Não inclui evento_google_calendar_id (exceto NULL conforme solicitado)
--- IDs iniciam em 11 para evitar conflito com massa inicial existente
-
 INSERT INTO pedido (id, id_cliente, id_endereco, descricao, detalhes, valor_total, status_entrega, status_pagamento, is_ativo, is_reagendado, data_pedido, data_modificacao, data_criacao, evento_google_calendar_id) VALUES
 (11, 1, 1, 'Bolo de Coco Seco', 'Bolo decorado com Coco Seco, produção artesanal', 40.00, 1, 1, 1, 1, '2026-01-01 09:00:00', '2025-12-31 09:00:00', '2025-12-30 09:00:00', NULL),
 (12, 2, 2, 'Bolo de Mamão Formosa', 'Bolo decorado com Mamão Formosa, produção artesanal', 47.50, 2, 2, 1, 0, '2026-01-02 10:07:00', '2026-01-01 10:07:00', '2025-12-31 10:07:00', NULL),
